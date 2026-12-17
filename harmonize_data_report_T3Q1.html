@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>寬堂空間設計｜社群與數據觀察報告 T3Q1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #1897de;
+        --blue-d: #1479b0;
+        --navy: #0f5a85;
+        --tint: #f3f8fb;
+        --green: #77a849;
+        --green-d: #4c732b;
+        --gtint: #f2f7ec;
+        --ink: #2c2c2c;
+        --mid: #4d4d4d;
+        --soft: #6b6b6b;
+        --prev: #bac4cc;
+        --line: #e1e5e8;
+        --page: #eef0f3;
+        --num: "Bebas Neue", "Noto Sans TC", sans-serif;
+        --serif: "Noto Serif TC", "Noto Serif CJK TC", serif;
+        --sans: "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--page);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 32px 16px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 500;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      em,
+      i {
+        font-style: normal;
+      }
+      .slide {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        max-width: 1200px;
+        background: #fff;
+        padding: 64px 80px 64px 92px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      }
+      .slide:not(.cover)::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 12px;
+        background: var(--blue);
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .eyebrow {
+        font-family: var(--num);
+        font-size: 16px;
+        letter-spacing: 0.24em;
+        color: var(--soft);
+      }
+      .stages {
+        display: flex;
+        list-style: none;
+        gap: 6px;
+      }
+      .stages li {
+        font-size: 13px;
+        color: var(--soft);
+        padding: 3px 12px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .stages li.on {
+        background: var(--blue-d);
+        border-color: var(--blue-d);
+        color: #fff;
+        font-weight: 500;
+      }
+      h2 {
+        font-size: 38px;
+        line-height: 1.35;
+        color: var(--blue-d);
+      }
+      .sub {
+        color: var(--mid);
+        font-size: 16px;
+        margin: 6px 0 36px;
+      }
+      h3 {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .mt {
+        margin: 36px 0 14px;
+      }
+      .mt0 {
+        margin: 0 0 14px;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      /* cover */
+      .cover {
+        background: var(--navy);
+        color: #fff;
+        min-height: 620px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 48px;
+        padding-top: 88px;
+        padding-bottom: 80px;
+      }
+      .radial {
+        position: absolute;
+        right: -100px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 600px;
+        height: 600px;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+      .radial line {
+        stroke: #fff;
+        stroke-width: 1.5;
+      }
+      .cover > div,
+      .cover > dl,
+      .cover > p {
+        position: relative;
+      }
+      .cv-eye {
+        font-family: var(--num);
+        font-size: 17px;
+        letter-spacing: 0.34em;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 24px;
+      }
+      .cv-en {
+        font-family: var(--num);
+        font-size: 88px;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        margin-bottom: 28px;
+      }
+      .cv-en span {
+        color: #9bcb6b;
+      }
+      h1 {
+        font-size: 52px;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+      .cv-sub {
+        font-size: 19px;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.88);
+        margin-top: 16px;
+      }
+      .cv-meta {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      dt {
+        font-family: var(--num);
+        font-size: 14px;
+        letter-spacing: 0.24em;
+        color: rgba(255, 255, 255, 0.72);
+      }
+      dd {
+        font-family: var(--num);
+        font-size: 23px;
+        letter-spacing: 0.06em;
+      }
+      .end {
+        min-height: 320px;
+        justify-content: center;
+        gap: 0;
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+      .end-m {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 15px;
+        letter-spacing: 0.1em;
+      }
+      /* cards */
+      .card {
+        background: var(--tint);
+        border-top: 6px solid var(--blue);
+        padding: 36px 30px;
+      }
+      .card.g {
+        background: var(--gtint);
+        border-color: var(--green);
+      }
+      .cn {
+        font-family: var(--num);
+        font-size: 21px;
+        letter-spacing: 0.14em;
+        color: var(--blue-d);
+      }
+      .card.g .cn {
+        color: var(--green-d);
+      }
+      .card h3 {
+        font-size: 23px;
+        margin: 14px 0;
+      }
+      .card p {
+        font-size: 16px;
+        line-height: 1.85;
+        color: var(--mid);
+      }
+      .chip {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+        padding: 2px 10px;
+        border-radius: 3px;
+        white-space: nowrap;
+        background: #eceef0;
+        color: #565656;
+      }
+      .chip.up {
+        background: #e4f1da;
+        color: #3f6420;
+      }
+      .chip.new {
+        background: #e1f0f9;
+        color: #0f5f8c;
+      }
+      /* journey */
+      .jr {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+      }
+      .js {
+        position: relative;
+        background: var(--tint);
+        padding: 28px 24px;
+        border-bottom: 5px solid var(--blue);
+      }
+      .js.g {
+        background: var(--gtint);
+        border-color: var(--green);
+      }
+      .js:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: -20px;
+        top: 50%;
+        width: 10px;
+        height: 10px;
+        border-top: 2px solid var(--soft);
+        border-right: 2px solid var(--soft);
+        transform: translateY(-50%) rotate(45deg);
+      }
+      .jn {
+        font-family: var(--num);
+        font-size: 20px;
+        color: var(--soft);
+      }
+      .js h3 {
+        font-size: 21px;
+      }
+      .jv {
+        font-family: var(--num);
+        font-size: 62px;
+        line-height: 1;
+        color: var(--blue-d);
+        margin: 20px 0 6px;
+        white-space: nowrap;
+      }
+      .js.g .jv {
+        color: var(--green-d);
+      }
+      small {
+        font-family: var(--sans);
+        font-size: 17px;
+        margin-left: 4px;
+        color: var(--mid);
+      }
+      .jl {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+      .jp {
+        font-size: 14px;
+        color: var(--soft);
+        margin-top: 8px;
+      }
+      /* stat */
+      .stat {
+        background: var(--tint);
+        border-bottom: 4px solid var(--blue);
+        padding: 26px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+      }
+      .stat.g {
+        background: var(--gtint);
+        border-color: var(--green);
+      }
+      .stat > span {
+        font-size: 15px;
+        color: var(--mid);
+      }
+      .stat > b {
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 58px;
+        line-height: 1;
+        color: var(--blue-d);
+      }
+      .stat.g > b {
+        color: var(--green-d);
+      }
+      .stat > i {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      /* paired bars */
+      .legend {
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+        color: var(--mid);
+        margin-bottom: 8px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 14px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 6px;
+      }
+      .now {
+        background: var(--blue-d);
+      }
+      .prev {
+        background: var(--prev);
+      }
+      .grn {
+        background: #5a8535;
+      }
+      .pr {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr) 92px 92px;
+        gap: 20px;
+        align-items: center;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .pl {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      em {
+        display: inline-block;
+        font-size: 13px;
+        color: var(--green-d);
+        background: var(--gtint);
+        padding: 0 8px;
+        margin-left: 8px;
+        border-radius: 2px;
+        white-space: nowrap;
+      }
+      .pb {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 0 4px 4px 0;
+      }
+      .pb .prev {
+        height: 6px;
+      }
+      .bar.none {
+        height: 6px;
+      }
+      .pv {
+        text-align: right;
+        line-height: 1.25;
+      }
+      .pv b {
+        display: block;
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 25px;
+      }
+      .pv small {
+        font-size: 13px;
+        color: var(--soft);
+        margin: 0;
+        white-space: nowrap;
+      }
+      .pr .chip {
+        justify-self: start;
+      }
+      /* rank */
+      .rk {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr) 40px;
+        gap: 12px;
+        align-items: center;
+        padding: 9px 0;
+      }
+      .rk .n {
+        font-family: var(--num);
+        font-size: 20px;
+        color: var(--soft);
+      }
+      .rb {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .rb .bar {
+        margin-top: 4px;
+      }
+      .rk > b {
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 25px;
+        text-align: right;
+      }
+      .gr {
+        color: var(--green-d);
+      }
+      /* panel */
+      .panel {
+        background: var(--tint);
+        border-top: 5px solid var(--blue);
+        padding: 30px 32px;
+      }
+      .ph {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid #cfd8de;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+      }
+      .ph b {
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 26px;
+        letter-spacing: 0.08em;
+        color: var(--blue-d);
+      }
+      .ph span {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .sr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        font-size: 16px;
+      }
+      .sr > div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .sr b {
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 46px;
+        line-height: 1.1;
+      }
+      .sr .chip {
+        min-width: 88px;
+        text-align: center;
+      }
+      /* region */
+      .rgw {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 48px;
+      }
+      .rgw .pr {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) 78px 80px;
+        gap: 16px;
+      }
+      .rgw .pl em {
+        display: block;
+        background: none;
+        color: var(--soft);
+        padding: 0;
+        margin: 0;
+      }
+      .cols {
+        --max: 270px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        align-items: end;
+      }
+      .cols > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+      }
+      .cols b {
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 26px;
+      }
+      .cols i {
+        width: 44px;
+        border-radius: 4px 4px 0 0;
+        display: block;
+        height: calc(var(--max) * var(--h));
+      }
+      .cols span {
+        text-align: center;
+        border-top: 1px solid var(--soft);
+        width: 100%;
+        font-size: 14px;
+        color: var(--mid);
+        padding-top: 6px;
+      }
+      /* consult */
+      .cs {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+      }
+      .csl {
+        background: var(--gtint);
+        border-bottom: 5px solid var(--green);
+        padding: 40px 28px;
+      }
+      .csl span {
+        font-size: 16px;
+      }
+      .csl b {
+        display: block;
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 96px;
+        line-height: 1.05;
+        color: var(--green-d);
+      }
+      .csl p {
+        font-size: 16px;
+        color: var(--mid);
+      }
+      .line {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        background: var(--tint);
+        padding: 16px 28px;
+        margin-top: 28px;
+      }
+      .line b {
+        font-family: var(--num);
+        font-weight: 400;
+        font-size: 22px;
+        letter-spacing: 0.08em;
+        color: var(--blue-d);
+        white-space: nowrap;
+      }
+      .line p {
+        font-size: 17px;
+      }
+      /* obs */
+      .obs {
+        border-left: 4px solid var(--green);
+        padding: 6px 0 6px 28px;
+        margin-top: 32px;
+      }
+      .obs-l {
+        font-family: var(--num);
+        font-size: 15px;
+        letter-spacing: 0.18em;
+        color: var(--green-d);
+        margin-bottom: 6px;
+      }
+      .obs p {
+        font-family: var(--serif);
+        font-size: 17px;
+        line-height: 1.95;
+        max-width: 56em;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--soft);
+        margin-top: 18px;
+      }
+      /* next */
+      .main {
+        background: var(--navy);
+        color: #fff;
+        padding: 40px 44px;
+      }
+      .ml {
+        font-size: 15px;
+        letter-spacing: 0.12em;
+        color: #b5db8e;
+        margin-bottom: 8px;
+      }
+      .main h3 {
+        font-size: 30px;
+        font-weight: 500;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+      .main p {
+        font-size: 17px;
+        line-height: 1.95;
+        color: rgba(255, 255, 255, 0.92);
+        max-width: 50em;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: var(--tint);
+      }
+      .flow > div {
+        padding: 24px 22px;
+        border-left: 1px solid #d5dfe5;
+      }
+      .flow > div:first-child {
+        border-left: 0;
+      }
+      .flow span {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--blue-d);
+      }
+      .flow p {
+        font-size: 15px;
+        color: var(--mid);
+        margin-top: 4px;
+      }
+      .recs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-top: 40px;
+      }
+      .recs > div {
+        border-top: 3px solid var(--green);
+        padding-top: 16px;
+        display: flex;
+        flex-direction: column;
+      }
+      .recs b {
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: var(--green-d);
+      }
+      .recs h3 {
+        margin: 4px 0 10px;
+      }
+      .recs p {
+        font-size: 16px;
+        color: var(--mid);
+        margin-bottom: 14px;
+      }
+      .recs span {
+        font-size: 14px;
+        color: var(--soft);
+        margin-top: auto;
+      }
+      @media (max-width: 968px) {
+        body {
+          padding: 12px 8px;
+          gap: 12px;
+        }
+        .slide {
+          padding: 44px 28px 44px 40px;
+        }
+        .slide:not(.cover)::before {
+          width: 8px;
+        }
+        h2 {
+          font-size: 29px;
+        }
+        .cover {
+          min-height: auto;
+          padding-top: 60px;
+          padding-bottom: 56px;
+        }
+        .radial {
+          width: 380px;
+          height: 380px;
+          right: -140px;
+        }
+        .cv-en {
+          font-size: 60px;
+        }
+        h1 {
+          font-size: 38px;
+        }
+        .g2,
+        .g3,
+        .rgw,
+        .cs,
+        .recs {
+          grid-template-columns: 1fr;
+        }
+        .g2 {
+          gap: 32px;
+        }
+        .cs,
+        .rgw {
+          gap: 32px;
+        }
+        .g3.st {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+        .jr {
+          grid-template-columns: 1fr 1fr;
+        }
+        .js:not(:last-child)::after {
+          display: none;
+        }
+        .jr {
+          gap: 14px;
+        }
+        .flow {
+          grid-template-columns: 1fr 1fr;
+        }
+        .flow > div {
+          border-left: 0;
+          border-top: 1px solid #d5dfe5;
+        }
+        .cols {
+          --max: 150px;
+        }
+      }
+      @media (max-width: 600px) {
+        .slide {
+          padding: 36px 18px 36px 28px;
+        }
+        h2 {
+          font-size: 25px;
+        }
+        .cv-en {
+          font-size: 46px;
+        }
+        h1 {
+          font-size: 30px;
+        }
+        .cv-sub {
+          font-size: 16px;
+        }
+        .cv-eye {
+          font-size: 14px;
+          letter-spacing: 0.2em;
+        }
+        .cv-meta {
+          flex-direction: column;
+          gap: 14px;
+        }
+        .stages {
+          gap: 4px;
+        }
+        .stages li {
+          font-size: 12px;
+          padding: 2px 8px;
+        }
+        .jr,
+        .flow,
+        .g3.st {
+          grid-template-columns: 1fr;
+        }
+        .pr,
+        .rgw .pr {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 6px 14px;
+        }
+        .pl {
+          grid-column: 1/-1;
+        }
+        .pb {
+          grid-column: 1/-1;
+        }
+        .pv {
+          grid-column: 2;
+          grid-row: 3;
+          display: flex;
+          gap: 10px;
+          align-items: baseline;
+        }
+        .pr .chip {
+          grid-column: 1;
+          grid-row: 3;
+        }
+        .panel {
+          padding: 24px 18px;
+        }
+        .sr b {
+          font-size: 38px;
+        }
+        .obs {
+          padding-left: 16px;
+        }
+        .obs p,
+        .main p {
+          font-size: 16px;
+        }
+        .main {
+          padding: 28px 22px;
+        }
+        .main h3 {
+          font-size: 23px;
+        }
+        .line {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+      }
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+        body {
+          background: #fff;
+          padding: 0;
+          gap: 0;
+          display: block;
+        }
+        .slide {
+          box-shadow: none;
+          max-width: 100%;
+          break-after: page;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .slide:last-child {
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== P1 ===== -->
+    <section class="slide cover">
+      <svg class="radial" viewBox="0 0 600 600" aria-hidden="true">
+        <line x1="600" y1="300" x2="0" y2="0" />
+        <line x1="600" y1="300" x2="60" y2="0" />
+        <line x1="600" y1="300" x2="120" y2="0" />
+        <line x1="600" y1="300" x2="180" y2="0" />
+        <line x1="600" y1="300" x2="240" y2="0" />
+        <line x1="600" y1="300" x2="300" y2="0" />
+        <line x1="600" y1="300" x2="360" y2="0" />
+        <line x1="600" y1="300" x2="420" y2="0" />
+        <line x1="600" y1="300" x2="480" y2="0" />
+        <line x1="600" y1="300" x2="0" y2="120" />
+        <line x1="600" y1="300" x2="0" y2="240" />
+        <line x1="600" y1="300" x2="0" y2="360" />
+        <line x1="600" y1="300" x2="0" y2="480" />
+        <line x1="600" y1="300" x2="0" y2="600" />
+        <line x1="600" y1="300" x2="60" y2="600" />
+        <line x1="600" y1="300" x2="120" y2="600" />
+        <line x1="600" y1="300" x2="180" y2="600" />
+        <line x1="600" y1="300" x2="240" y2="600" />
+        <line x1="600" y1="300" x2="300" y2="600" />
+        <line x1="600" y1="300" x2="360" y2="600" />
+        <line x1="600" y1="300" x2="420" y2="600" />
+        <line x1="600" y1="300" x2="480" y2="600" />
+      </svg>
+      <div>
+        <div class="cv-eye">HARMONIZE DESIGN　T3Q1</div>
+        <div class="cv-en">DATA<br /><span>OBSERVATION</span></div>
+        <h1>社群與數據觀察報告</h1>
+        <p class="cv-sub">品牌名搜尋接近翻倍　七大區受眾占比連續兩季上升</p>
+      </div>
+      <dl class="cv-meta">
+        <div>
+          <dt>PERIOD</dt>
+          <dd>2026 / 09 / 15 – 12 / 14</dd>
+        </div>
+        <div>
+          <dt>CYCLE</dt>
+          <dd>TERM 3 · Q1</dd>
+        </div>
+        <div>
+          <dt>BRAND</dt>
+          <dd>寬堂空間設計</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ===== P2 ===== -->
+    <section class="slide">
+      <div class="top"><div class="eyebrow">01　EXECUTIVE SUMMARY</div></div>
+      <h2>本季摘要</h2>
+      <p class="sub">三個重點，掌握這一季的變化</p>
+      <div class="g3">
+        <div class="card">
+          <div class="cn">FINDING 01</div>
+          <h3>品牌名搜尋<br />接近翻倍</h3>
+          <p>
+            搜尋「harmonize design」進入官網的點擊，從上季 32 次增加到 61
+            次（↑91%），是本季點擊最多的關鍵字。
+          </p>
+        </div>
+        <div class="card g">
+          <div class="cn">FINDING 02</div>
+          <h3>社群訪客<br />停留得更久</h3>
+          <p>
+            從社群進站的平均停留由 7 秒提升到 13 秒。Facebook 瀏覽者增加到 98
+            人，較上季成長 48.5%。
+          </p>
+        </div>
+        <div class="card">
+          <div class="cn">FINDING 03</div>
+          <h3>人文與生活類文章<br />在 AI 搜尋更常被點開</h3>
+          <p>
+            AI 搜尋曝光達 1.06 萬次。曝光前十名的文章中，人文生活類的點閱率為
+            2.7%，機能類為 1.2%。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P3 ===== -->
+    <section class="slide">
+      <div class="top"><div class="eyebrow">02　THE JOURNEY</div></div>
+      <h2>屋主走到寬堂的四個階段</h2>
+      <p class="sub">從第一次搜尋到，到主動開口詢問，每個階段用一個數字觀察</p>
+      <div class="jr">
+        <div class="js">
+          <div class="jn">1</div>
+          <h3>被搜尋到</h3>
+          <div class="jv">1.06<small>萬次</small></div>
+          <div class="jl">AI 搜尋曝光</div>
+          <span class="chip up">↑ 3.9%</span>
+          <div class="jp">上季 1.02 萬次</div>
+        </div>
+        <div class="js">
+          <div class="jn">2</div>
+          <h3>被想到</h3>
+          <div class="jv">61<small>次</small></div>
+          <div class="jl">品牌名搜尋點擊</div>
+          <span class="chip up">↑ 91%</span>
+          <div class="jp">上季 32 次</div>
+        </div>
+        <div class="js">
+          <div class="jn">3</div>
+          <h3>被信任</h3>
+          <div class="jv">13<small>秒</small></div>
+          <div class="jl">社群進站平均停留</div>
+          <span class="chip up">↑ 74%</span>
+          <div class="jp">上季 7 秒</div>
+        </div>
+        <div class="js g">
+          <div class="jn">4</div>
+          <h3>主動找上門</h3>
+          <div class="jv">26<small>次</small></div>
+          <div class="jl">進入諮詢頁</div>
+          <span class="chip new">本季納入觀察</span>
+          <div class="jp"></div>
+        </div>
+      </div>
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          前三個階段都較上季成長，被搜尋到、被想到、被信任的基礎持續累積。第四階段的表單與
+          LINE 點擊追蹤在 11 月建立完成，下季可以看到完整一季的諮詢數據。
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== P4 ===== -->
+    <section class="slide">
+      <div class="top">
+        <div class="eyebrow">03　GENERATIVE AI VISIBILITY</div>
+        <ol class="stages" aria-label="屋主走到寬堂的四個階段">
+          <li class="on" aria-current="step">被搜尋到</li>
+          <li>被想到</li>
+          <li>被信任</li>
+          <li>主動找上門</li>
+        </ol>
+      </div>
+      <h2>AI 搜尋持續引用寬堂的文章</h2>
+      <p class="sub">生成式 AI 搜尋的曝光、點擊與文章排行</p>
+      <div class="g3 st">
+        <div class="stat">
+          <span>曝光總數</span><b>1.06<small>萬</small></b>
+          <div><span class="chip up">↑ 3.9%</span></div>
+          <i>上季 1.02 萬　日均約 116 次</i>
+        </div>
+        <div class="stat"><span>點擊</span><b>216</b><i>平均點閱率 2%</i></div>
+        <div class="stat g">
+          <span>人文生活類點閱率</span><b>2.7<small>%</small></b
+          ><i>機能類 1.2%</i>
+        </div>
+      </div>
+      <h3 class="mt">AI 搜尋曝光 TOP 6 文章</h3>
+      <div class="legend">
+        <span><i class="now"></i>本季</span
+        ><span><i class="prev"></i>上季</span>
+      </div>
+      <div class="pairs">
+        <div class="pr">
+          <div class="pl">室內裝潢業和室內裝修業，只差一個字，責任卻差很多</div>
+          <div class="pb">
+            <div class="bar now" style="width: 100%"></div>
+            <div class="bar prev" style="width: 59.1%"></div>
+          </div>
+          <div class="pv"><b>2,264</b><small>上季 1,339</small></div>
+          <span class="chip up">↑ 69%</span>
+        </div>
+        <div class="pr">
+          <div class="pl">何謂工程發包？何謂統包？</div>
+          <div class="pb">
+            <div class="bar now" style="width: 73.5%"></div>
+            <div class="bar prev" style="width: 76.3%"></div>
+          </div>
+          <div class="pv"><b>1,665</b><small>上季 1,728</small></div>
+          <span class="chip down">↓ 4%</span>
+        </div>
+        <div class="pr">
+          <div class="pl">
+            住宅，是生活的詩：從建築大師名言看理想家居<em>人文生活</em>
+          </div>
+          <div class="pb">
+            <div class="bar now" style="width: 26.1%"></div>
+            <div class="bar none"></div>
+          </div>
+          <div class="pv"><b>591</b><small>上季 —</small></div>
+          <span class="chip new">新進前六</span>
+        </div>
+        <div class="pr">
+          <div class="pl">
+            步登公寓：台灣街景裡，悄悄訴說故事的樓梯<em>人文生活</em>
+          </div>
+          <div class="pb">
+            <div class="bar now" style="width: 25.4%"></div>
+            <div class="bar none"></div>
+          </div>
+          <div class="pv"><b>574</b><small>上季 —</small></div>
+          <span class="chip new">新進前六</span>
+        </div>
+        <div class="pr">
+          <div class="pl">給「次淨衣」一個不尷尬的家<em>人文生活</em></div>
+          <div class="pb">
+            <div class="bar now" style="width: 20.2%"></div>
+            <div class="bar none"></div>
+          </div>
+          <div class="pv"><b>458</b><small>上季 —</small></div>
+          <span class="chip new">新進前六</span>
+        </div>
+        <div class="pr">
+          <div class="pl">想再加個插座？沒那麼簡單</div>
+          <div class="pb">
+            <div class="bar now" style="width: 18.2%"></div>
+            <div class="bar prev" style="width: 31.7%"></div>
+          </div>
+          <div class="pv"><b>411</b><small>上季 717</small></div>
+          <span class="chip down">↓ 43%</span>
+        </div>
+      </div>
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          本季有三篇人文生活類文章新進前六名：建築大師名言、步登公寓與次淨衣。在曝光前十名中，人文生活類占三成曝光，帶來近半的點擊（54／111
+          次），讀者點進官網閱讀的比例是機能類的 2.2 倍。
+        </p>
+      </div>
+      <p class="note">
+        點閱率依曝光前十名文章計算。人文生活類：建築大師名言、步登公寓、次淨衣、原廣司、彼得・卒姆托；機能類：裝潢業與裝修業、發包與統包、加插座、鄰居抗議、化妝燈光。
+      </p>
+    </section>
+
+    <!-- ===== P5 ===== -->
+    <section class="slide">
+      <div class="top">
+        <div class="eyebrow">04　SEARCH INTENT</div>
+        <ol class="stages" aria-label="屋主走到寬堂的四個階段">
+          <li>被搜尋到</li>
+          <li class="on" aria-current="step">被想到</li>
+          <li>被信任</li>
+          <li>主動找上門</li>
+        </ol>
+      </div>
+      <h2>直接搜尋品牌名的<wbr />點擊接近翻倍</h2>
+      <p class="sub">Google 搜尋點擊前十名關鍵字，本季與上季對照</p>
+      <div class="legend">
+        <span><i class="now"></i>本季</span
+        ><span><i class="prev"></i>上季</span>
+      </div>
+      <div class="pairs">
+        <div class="pr">
+          <div class="pl">harmonize design<em>品牌名</em></div>
+          <div class="pb">
+            <div class="bar now" style="width: 100%"></div>
+            <div class="bar prev" style="width: 52.5%"></div>
+          </div>
+          <div class="pv"><b>61</b><small>上季 32</small></div>
+          <span class="chip up">↑ 91%</span>
+        </div>
+        <div class="pr">
+          <div class="pl">次淨衣區</div>
+          <div class="pb">
+            <div class="bar now" style="width: 47.5%"></div>
+            <div class="bar prev" style="width: 45.9%"></div>
+          </div>
+          <div class="pv"><b>29</b><small>上季 28</small></div>
+          <span class="chip up">↑ 4%</span>
+        </div>
+        <div class="pr">
+          <div class="pl">步登公寓</div>
+          <div class="pb">
+            <div class="bar now" style="width: 27.9%"></div>
+            <div class="bar prev" style="width: 29.5%"></div>
+          </div>
+          <div class="pv"><b>17</b><small>上季 18</small></div>
+          <span class="chip down">↓ 6%</span>
+        </div>
+        <div class="pr">
+          <div class="pl">新增插座</div>
+          <div class="pb">
+            <div class="bar now" style="width: 23%"></div>
+            <div class="bar prev" style="width: 31.1%"></div>
+          </div>
+          <div class="pv"><b>14</b><small>上季 19</small></div>
+          <span class="chip down">↓ 26%</span>
+        </div>
+        <div class="pr">
+          <div class="pl">e801010 室內裝潢業</div>
+          <div class="pb">
+            <div class="bar now" style="width: 18%"></div>
+            <div class="bar none"></div>
+          </div>
+          <div class="pv"><b>11</b><small>上季 —</small></div>
+          <span class="chip new">新進榜</span>
+        </div>
+        <div class="pr">
+          <div class="pl">谷口吉生</div>
+          <div class="pb">
+            <div class="bar now" style="width: 14.8%"></div>
+            <div class="bar prev" style="width: 14.8%"></div>
+          </div>
+          <div class="pv"><b>9</b><small>上季 9</small></div>
+          <span class="chip flat">持平</span>
+        </div>
+        <div class="pr">
+          <div class="pl">室內裝修業</div>
+          <div class="pb">
+            <div class="bar now" style="width: 13.1%"></div>
+            <div class="bar none"></div>
+          </div>
+          <div class="pv"><b>8</b><small>上季 —</small></div>
+          <span class="chip new">新進榜</span>
+        </div>
+        <div class="pr">
+          <div class="pl">增加插座</div>
+          <div class="pb">
+            <div class="bar now" style="width: 11.5%"></div>
+            <div class="bar prev" style="width: 29.5%"></div>
+          </div>
+          <div class="pv"><b>7</b><small>上季 18</small></div>
+          <span class="chip down">↓ 61%</span>
+        </div>
+        <div class="pr">
+          <div class="pl">後陽台設計</div>
+          <div class="pb">
+            <div class="bar now" style="width: 11.5%"></div>
+            <div class="bar none"></div>
+          </div>
+          <div class="pv"><b>7</b><small>上季 —</small></div>
+          <span class="chip new">新進榜</span>
+        </div>
+        <div class="pr">
+          <div class="pl">發包 意思</div>
+          <div class="pb">
+            <div class="bar now" style="width: 9.8%"></div>
+            <div class="bar prev" style="width: 18%"></div>
+          </div>
+          <div class="pv"><b>6</b><small>上季 11</small></div>
+          <span class="chip down">↓ 45%</span>
+        </div>
+      </div>
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          「harmonize design」曝光 70 次、點擊 61 次，點閱率達
+          87%。生活型的「次淨衣區」與「步登公寓」兩季表現穩定，是持續帶來讀者的題目。插座與發包相關的點擊較上季回落，上季曝光最高的「統包意思」本季位於前十名之外。
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== P6 ===== -->
+    <section class="slide">
+      <div class="top">
+        <div class="eyebrow">05　SOCIAL OVERVIEW</div>
+        <ol class="stages" aria-label="屋主走到寬堂的四個階段">
+          <li>被搜尋到</li>
+          <li class="on" aria-current="step">被想到</li>
+          <li>被信任</li>
+          <li>主動找上門</li>
+        </ol>
+      </div>
+      <h2>Facebook 觸及更多瀏覽者</h2>
+      <p class="sub">Facebook 與 Instagram 整體表現</p>
+      <div class="g2">
+        <div class="panel">
+          <div class="ph"><b>FACEBOOK</b><span>主要能見度來源</span></div>
+          <div class="sr">
+            <span>瀏覽次數</span>
+            <div><b>927</b><span class="chip up">↑ 105.1%</span></div>
+          </div>
+          <div class="sr">
+            <span>瀏覽者</span>
+            <div><b>98</b><span class="chip up">↑ 48.5%</span></div>
+          </div>
+          <div class="sr">
+            <span>內容互動</span>
+            <div><b>28</b><span class="chip down">↓ 30%</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><b>INSTAGRAM</b><span>品牌形象累積</span></div>
+          <div class="sr">
+            <span>瀏覽次數</span>
+            <div><b>150</b><span class="chip down">↓ 48.8%</span></div>
+          </div>
+          <div class="sr">
+            <span>觸及人數</span>
+            <div><b>20</b><span class="chip down">↓ 37.5%</span></div>
+          </div>
+          <div class="sr">
+            <span>內容互動</span>
+            <div><b>0</b><span class="chip down">↓ 100%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          本季維持每週一篇，共 13 篇貼文。Facebook
+          瀏覽次數與瀏覽者同步成長，單日高峰出現在 9/24 與 10/31。Instagram
+          的瀏覽與觸及較上季收斂，社群能見度集中在 Facebook。
+        </p>
+      </div>
+      <p class="note">變化率依 Meta 後台與前一期間的比較。</p>
+    </section>
+
+    <!-- ===== P7 ===== -->
+    <section class="slide">
+      <div class="top">
+        <div class="eyebrow">06　CONTENT PERFORMANCE</div>
+        <ol class="stages" aria-label="屋主走到寬堂的四個階段">
+          <li>被搜尋到</li>
+          <li>被想到</li>
+          <li class="on" aria-current="step">被信任</li>
+          <li>主動找上門</li>
+        </ol>
+      </div>
+      <h2>「設計提案手札」<wbr />三篇最受關注</h2>
+      <p class="sub">Facebook 瀏覽次數與 Instagram 觸及人數排行</p>
+      <div class="g2">
+        <div>
+          <h3 class="mt0">FB 瀏覽 TOP 5</h3>
+          <div class="rank">
+            <div class="rk">
+              <span class="n">01</span>
+              <div class="rb">
+                <div>
+                  「希望同事之間能多一點交流。」這句話…<em>提案手札</em>
+                </div>
+                <div class="bar now" style="width: 100%"></div>
+              </div>
+              <b>76</b>
+            </div>
+            <div class="rk">
+              <span class="n">02</span>
+              <div class="rb">
+                <div>
+                  看設計提案時，業主最想確認的其實很直…<em>提案手札</em>
+                </div>
+                <div class="bar now" style="width: 94.7%"></div>
+              </div>
+              <b>72</b>
+            </div>
+            <div class="rk">
+              <span class="n">03</span>
+              <div class="rb">
+                <div>
+                  第一次聊到的期待，走到這一步，開始有了…<em>提案手札</em>
+                </div>
+                <div class="bar now" style="width: 77.6%"></div>
+              </div>
+              <b>59</b>
+            </div>
+            <div class="rk">
+              <span class="n">04</span>
+              <div class="rb">
+                <div>在巴黎 Fondation Louis Vuitton，我停在…</div>
+                <div class="bar now" style="width: 72.4%"></div>
+              </div>
+              <b>55</b>
+            </div>
+            <div class="rk">
+              <span class="n">05</span>
+              <div class="rb">
+                <div>平常在這裡拉一段琴，親友來訪時，就把…</div>
+                <div class="bar now" style="width: 68.4%"></div>
+              </div>
+              <b>52</b>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="mt0 gr">IG 觸及 TOP 5</h3>
+          <div class="rank">
+            <div class="rk">
+              <span class="n">01</span>
+              <div class="rb">
+                <div>
+                  「希望同事之間能多一點交流。」這句話…<em>提案手札</em>
+                </div>
+                <div class="bar grn" style="width: 100%"></div>
+              </div>
+              <b>13</b>
+            </div>
+            <div class="rk">
+              <span class="n">02</span>
+              <div class="rb">
+                <div>在巴黎 Fondation Louis Vuitton，我停在…</div>
+                <div class="bar grn" style="width: 76.9%"></div>
+              </div>
+              <b>10</b>
+            </div>
+            <div class="rk">
+              <span class="n">03</span>
+              <div class="rb">
+                <div>曾經遇過原本半天的地板工程，最後做了…</div>
+                <div class="bar grn" style="width: 46.2%"></div>
+              </div>
+              <b>6</b>
+            </div>
+            <div class="rk">
+              <span class="n">04</span>
+              <div class="rb">
+                <div>喜歡的早餐店、走慣的散步路線，都是考…</div>
+                <div class="bar grn" style="width: 46.2%"></div>
+              </div>
+              <b>6</b>
+            </div>
+            <div class="rk">
+              <span class="n">05</span>
+              <div class="rb">
+                <div>想在農曆年後動工？等三篇並列</div>
+                <div class="bar grn" style="width: 38.5%"></div>
+              </div>
+              <b>5</b>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          「設計提案手札」三篇記錄一個總部辦公室的提案過程：從第一次對話、想法轉化，到設計落地。三篇合計瀏覽
+          207 次、連結點擊 6 次，包辦 Facebook 瀏覽前三名，第一篇也是 Instagram
+          觸及最高的貼文。把設計師如何傾聽、如何提案的過程攤開來談，是本季最能吸引目光的內容。
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== P8 ===== -->
+    <section class="slide">
+      <div class="top">
+        <div class="eyebrow">07　ON-SITE READING</div>
+        <ol class="stages" aria-label="屋主走到寬堂的四個階段">
+          <li>被搜尋到</li>
+          <li>被想到</li>
+          <li class="on" aria-current="step">被信任</li>
+          <li>主動找上門</li>
+        </ol>
+      </div>
+      <h2>從社群進站的人，停留得更久</h2>
+      <p class="sub">GA4 社群管道表現與文章排行</p>
+      <div class="g3 st">
+        <div class="stat g">
+          <span>平均停留</span><b>13<small>秒</small></b>
+          <div><span class="chip up">↑ 74%</span></div>
+          <i>上季 7 秒</i>
+        </div>
+        <div class="stat">
+          <span>社群工作階段</span><b>133</b>
+          <div><span class="chip up">↑ 3.9%</span></div>
+          <i>上季 128</i>
+        </div>
+        <div class="stat">
+          <span>參與度</span><b>25.6<small>%</small></b>
+          <div><span class="chip down">↓ 3.8%</span></div>
+          <i>上季 26.6%</i>
+        </div>
+      </div>
+      <h3 class="mt">社群帶來最多讀者的文章（人數）</h3>
+      <div class="rank">
+        <div class="rk">
+          <span class="n">01</span>
+          <div class="rb">
+            <div>同一個家，為什麼看起來像兩個家？<em>連續兩季進榜</em></div>
+            <div class="bar now" style="width: 100%"></div>
+          </div>
+          <b>8</b>
+        </div>
+        <div class="rk">
+          <span class="n">02</span>
+          <div class="rb">
+            <div>Understanding 理解，從第一次對話開始<em>提案手札</em></div>
+            <div class="bar now" style="width: 87.5%"></div>
+          </div>
+          <b>7</b>
+        </div>
+        <div class="rk">
+          <span class="n">03</span>
+          <div class="rb">
+            <div>不是鏡頭的景深，而是生活的景深</div>
+            <div class="bar now" style="width: 87.5%"></div>
+          </div>
+          <b>7</b>
+        </div>
+        <div class="rk">
+          <span class="n">04</span>
+          <div class="rb">
+            <div>屋頂不是結束，而是光進來的地方</div>
+            <div class="bar now" style="width: 87.5%"></div>
+          </div>
+          <b>7</b>
+        </div>
+        <div class="rk">
+          <span class="n">05</span>
+          <div class="rb">
+            <div>真正讓人放心的人，通常不急著叫你放心</div>
+            <div class="bar now" style="width: 87.5%"></div>
+          </div>
+          <b>7</b>
+        </div>
+      </div>
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          10/31 出現一段深入的閱讀：一位讀者從 Facebook 進站，瀏覽文章列表 15
+          次、停留 2 分 24 秒；同一天，〈室內裝潢預算怎麼抓〉也被一位讀者讀了 11
+          次、停留 2 分 14 秒。社群本季也帶人走到流程與收費頁（5 人）和作品頁（4
+          人），這兩頁都更接近諮詢。
+        </p>
+      </div>
+      <p class="note">上季數值以 GA4 最新統計為準。文章人數依單一來源計算。</p>
+    </section>
+
+    <!-- ===== P9 ===== -->
+    <section class="slide">
+      <div class="top"><div class="eyebrow">08　TARGET REGIONS</div></div>
+      <h2>七大目標區占比，連續兩季上升</h2>
+      <p class="sub">大安、中山（含大直）、中正、內湖、信義、松山、南港</p>
+      <div class="rgw">
+        <div class="share">
+          <h3 class="mt0">七大區占台灣使用者比例</h3>
+          <div class="cols">
+            <div>
+              <b>14.7%</b><i style="--h: 0.642" class="prev"></i
+              ><span>T2Q3</span>
+            </div>
+            <div>
+              <b>19.8%</b><i style="--h: 0.865" class="prev"></i
+              ><span>T2Q4 上季</span>
+            </div>
+            <div>
+              <b>22.9%</b><i style="--h: 1" class="now"></i
+              ><span>T3Q1 本季</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="mt0">各區使用者</h3>
+          <div class="legend">
+            <span><i class="now"></i>本季</span
+            ><span><i class="prev"></i>上季</span>
+          </div>
+          <div class="pairs">
+            <div class="pr">
+              <div class="pl">大安區<em>平均停留 34 秒</em></div>
+              <div class="pb">
+                <div class="bar now" style="width: 100%"></div>
+                <div class="bar prev" style="width: 64.5%"></div>
+              </div>
+              <div class="pv"><b>124</b><small>上季 80</small></div>
+              <span class="chip up">↑ 55%</span>
+            </div>
+            <div class="pr">
+              <div class="pl">中山區（含大直）<em>平均停留 68 秒</em></div>
+              <div class="pb">
+                <div class="bar now" style="width: 67.7%"></div>
+                <div class="bar prev" style="width: 71%"></div>
+              </div>
+              <div class="pv"><b>84</b><small>上季 88</small></div>
+              <span class="chip down">↓ 5%</span>
+            </div>
+            <div class="pr">
+              <div class="pl">中正區<em>平均停留 58 秒</em></div>
+              <div class="pb">
+                <div class="bar now" style="width: 39.5%"></div>
+                <div class="bar prev" style="width: 50%"></div>
+              </div>
+              <div class="pv"><b>49</b><small>上季 62</small></div>
+              <span class="chip down">↓ 21%</span>
+            </div>
+            <div class="pr">
+              <div class="pl">內湖區<em>平均停留 22 秒</em></div>
+              <div class="pb">
+                <div class="bar now" style="width: 37.9%"></div>
+                <div class="bar prev" style="width: 43.5%"></div>
+              </div>
+              <div class="pv"><b>47</b><small>上季 54</small></div>
+              <span class="chip down">↓ 13%</span>
+            </div>
+            <div class="pr">
+              <div class="pl">信義區<em>平均停留 23 秒</em></div>
+              <div class="pb">
+                <div class="bar now" style="width: 31.5%"></div>
+                <div class="bar prev" style="width: 38.7%"></div>
+              </div>
+              <div class="pv"><b>39</b><small>上季 48</small></div>
+              <span class="chip down">↓ 19%</span>
+            </div>
+            <div class="pr">
+              <div class="pl">松山區<em>平均停留 56 秒</em></div>
+              <div class="pb">
+                <div class="bar now" style="width: 21%"></div>
+                <div class="bar prev" style="width: 27.4%"></div>
+              </div>
+              <div class="pv"><b>26</b><small>上季 34</small></div>
+              <span class="chip down">↓ 24%</span>
+            </div>
+            <div class="pr">
+              <div class="pl">南港區<em>平均停留 48 秒</em></div>
+              <div class="pb">
+                <div class="bar now" style="width: 6.5%"></div>
+                <div class="bar prev" style="width: 14.5%"></div>
+              </div>
+              <div class="pv"><b>8</b><small>上季 18</small></div>
+              <span class="chip down">↓ 56%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          七大區本季合計 377 人（上季 384 人），人數大致持平。台灣活躍使用者為
+          1,646 人（上季 1,943 人），七大區的占比因此由 19.8% 上升到
+          22.9%。大安區增加 44 人、成長
+          55%，是本季成長最明顯的區域，其餘六區人數較上季減少。中山區的讀者平均停留
+          68 秒，為七區最長。
+        </p>
+      </div>
+      <p class="note">
+        占比以台灣活躍使用者為計算基準。GA4 以行政區統計，大直併入中山區。
+      </p>
+    </section>
+
+    <!-- ===== P10 ===== -->
+    <section class="slide">
+      <div class="top">
+        <div class="eyebrow">09　CONSULTATION</div>
+        <ol class="stages" aria-label="屋主走到寬堂的四個階段">
+          <li>被搜尋到</li>
+          <li>被想到</li>
+          <li>被信任</li>
+          <li class="on" aria-current="step">主動找上門</li>
+        </ol>
+      </div>
+      <h2>諮詢頁的訪客，<wbr />過半來自首頁與關於頁</h2>
+      <p class="sub">諮詢頁的進入路徑與諮詢入口現況</p>
+      <div class="cs">
+        <div class="csl">
+          <span>進入諮詢頁</span><b>26<small>次</small></b>
+          <p>其中 14 次來自首頁與關於頁</p>
+        </div>
+        <div>
+          <h3 class="mt0">從哪裡進入諮詢頁（次）</h3>
+          <div class="rank">
+            <div class="rk">
+              <span class="n">01</span>
+              <div class="rb">
+                <div>首頁</div>
+                <div class="bar now" style="width: 100%"></div>
+              </div>
+              <b>9</b>
+            </div>
+            <div class="rk">
+              <span class="n">02</span>
+              <div class="rb">
+                <div>關於頁</div>
+                <div class="bar now" style="width: 55.6%"></div>
+              </div>
+              <b>5</b>
+            </div>
+            <div class="rk">
+              <span class="n">03</span>
+              <div class="rb">
+                <div>文章頁</div>
+                <div class="bar now" style="width: 22.2%"></div>
+              </div>
+              <b>2</b>
+            </div>
+            <div class="rk">
+              <span class="n">04</span>
+              <div class="rb">
+                <div>流程與收費頁</div>
+                <div class="bar now" style="width: 11.1%"></div>
+              </div>
+              <b>1</b>
+            </div>
+            <div class="rk">
+              <span class="n"></span>
+              <div class="rb">
+                <div>其他（含直接進入）</div>
+                <div class="bar prev" style="width: 100%"></div>
+              </div>
+              <b>9</b>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- LINE 好友區塊 -->
+      <div class="line">
+        <b>LINE</b>
+        <p>官方帳號本季新增 2 位好友，累計 10 位。</p>
+      </div>
+      <!-- /LINE 好友區塊 -->
+      <div class="obs">
+        <div class="obs-l">OBSERVATION</div>
+        <p>
+          進入諮詢頁的 26 次之中，有 14
+          次來自首頁與關於頁。介紹品牌與設計師的頁面，是屋主走向諮詢的主要路徑。
+        </p>
+      </div>
+      <div class="obs">
+        <div class="obs-l">CONSULTATION TRACKING　諮詢追蹤</div>
+        <p>
+          諮詢入口於 11 月調整為 LINE，並同步建立表單與 LINE 點擊追蹤。11/11 到
+          12/14 尚無表單送出與 LINE
+          點擊的紀錄（不含內部測試），下季將累積第一個完整季的諮詢數據。
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== P11 ===== -->
+    <section class="slide">
+      <div class="top"><div class="eyebrow">10　NEXT QUARTER</div></div>
+      <h2>下季方向　T3Q2</h2>
+      <p class="sub">
+        2026 / 12 / 15 – 2027 / 03 / 14　依本季數據整理的四項建議
+      </p>
+      <div class="main">
+        <div class="ml">建議 01</div>
+        <h3>把現有的案子，說成完整的合作故事</h3>
+        <p>
+          本季 Facebook
+          瀏覽前三名，都在說同一個案子的提案過程。現有的案子也可以用這個方式，從第一次對話一路說到完工使用，做成系列貼文與作品頁內容，讓屋主在開口之前，就能看見和寬堂合作的樣子。
+        </p>
+      </div>
+      <div class="flow">
+        <div>
+          <span>第一次對話</span>
+          <p>屋主帶著什麼期待來，設計師聽見了什麼</p>
+        </div>
+        <div>
+          <span>提案</span>
+          <p>期待如何轉化成空間，中間做了哪些取捨</p>
+        </div>
+        <div>
+          <span>施工與完工</span>
+          <p>圖面走到現場時，怎麼把細節守住</p>
+        </div>
+        <div>
+          <span>入住之後</span>
+          <p>空間開始被使用，生活有了什麼改變</p>
+        </div>
+      </div>
+      <div class="recs">
+        <div>
+          <b>建議 02</b>
+          <h3>延伸「提案過程」系列</h3>
+          <p>
+            持續分享設計師怎麼傾聽、怎麼提案，讓更多屋主熟悉寬堂的思考方式。
+          </p>
+          <span>數據依據：提案手札三篇包辦瀏覽前三名</span>
+        </div>
+        <div>
+          <b>建議 03</b>
+          <h3>熱門文章文末，連到流程頁與作品頁</h3>
+          <p>
+            讀者從搜尋進來讀完文章，可以接著認識合作流程與作品，離諮詢更近一步。
+          </p>
+          <span>數據依據：諮詢頁 26 次進入中，2 次來自文章頁</span>
+        </div>
+        <div>
+          <b>建議 04</b>
+          <h3>諮詢入口以 LINE 為主，完整追蹤一季</h3>
+          <p>
+            搭配年後開工的時機，累積第一個完整季的諮詢數據，作為後續調整的基礎。
+          </p>
+          <span>數據依據：表單與 LINE 點擊追蹤自 11/11 啟用</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P12 ===== -->
+    <section class="slide cover end">
+      <svg class="radial" viewBox="0 0 600 600" aria-hidden="true">
+        <line x1="600" y1="300" x2="0" y2="0" />
+        <line x1="600" y1="300" x2="60" y2="0" />
+        <line x1="600" y1="300" x2="120" y2="0" />
+        <line x1="600" y1="300" x2="180" y2="0" />
+        <line x1="600" y1="300" x2="240" y2="0" />
+        <line x1="600" y1="300" x2="300" y2="0" />
+        <line x1="600" y1="300" x2="360" y2="0" />
+        <line x1="600" y1="300" x2="420" y2="0" />
+        <line x1="600" y1="300" x2="480" y2="0" />
+        <line x1="600" y1="300" x2="0" y2="120" />
+        <line x1="600" y1="300" x2="0" y2="240" />
+        <line x1="600" y1="300" x2="0" y2="360" />
+        <line x1="600" y1="300" x2="0" y2="480" />
+        <line x1="600" y1="300" x2="0" y2="600" />
+        <line x1="600" y1="300" x2="60" y2="600" />
+        <line x1="600" y1="300" x2="120" y2="600" />
+        <line x1="600" y1="300" x2="180" y2="600" />
+        <line x1="600" y1="300" x2="240" y2="600" />
+        <line x1="600" y1="300" x2="300" y2="600" />
+        <line x1="600" y1="300" x2="360" y2="600" />
+        <line x1="600" y1="300" x2="420" y2="600" />
+        <line x1="600" y1="300" x2="480" y2="600" />
+      </svg>
+      <div class="cv-en">THANK<span>S</span></div>
+      <p class="end-m">
+        寬堂空間設計　·　T3Q1 社群與數據觀察　·　2026 / 09 / 15 – 12 / 14
+      </p>
+    </section>
+  </body>
+</html>
